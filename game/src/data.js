@@ -1,0 +1,230 @@
+// BELLFALL content data: cards, enemies, relics, potions, events.
+// Card fx keys: dmg, hits, aoe, block, draw, energy, tide, vuln, weak, brine,
+// str, heal, gold, exhaust, retainBlock, doubleTide, surgeDmg (bonus per surge)
+export const CARDS = [
+ // ---- starter ----
+ {id:'toll',name:'Toll the Bronze',cost:1,type:'Attack',rarity:'Starter',icon:'bell',hue:38,
+  text:'Deal <b>7</b> damage.',up:'Deal <b>10</b> damage.',fx:{dmg:7},upfx:{dmg:10}},
+ {id:'ward',name:'Salt Ward',cost:1,type:'Skill',rarity:'Starter',icon:'shield',hue:190,
+  text:'Gain <b>6</b> Block.',up:'Gain <b>9</b> Block.',fx:{block:6},upfx:{block:9}},
+ {id:'hymn',name:'First Hymn',cost:1,type:'Skill',rarity:'Starter',icon:'note',hue:265,
+  text:'Gain <b>5</b> Block. Raise the Tide by <b>1</b>.',up:'Gain <b>8</b> Block. Raise the Tide by <b>2</b>.',
+  fx:{block:5,tide:1},upfx:{block:8,tide:2}},
+ // ---- common attacks ----
+ {id:'clapper',name:'Clapper Strike',cost:1,type:'Attack',rarity:'Common',icon:'hammer',hue:24,
+  text:'Deal <b>9</b> damage.',up:'Deal <b>13</b> damage.',fx:{dmg:9},upfx:{dmg:13}},
+ {id:'brineblade',name:'Brine Blade',cost:1,type:'Attack',rarity:'Common',icon:'blade',hue:168,
+  text:'Deal <b>6</b> damage. Apply <b>2</b> <span class="kw">Brine</span>.',up:'Deal <b>8</b> damage. Apply <b>3</b> <span class="kw">Brine</span>.',
+  fx:{dmg:6,brine:2},upfx:{dmg:8,brine:3}},
+ {id:'ropeburn',name:'Rope Burn',cost:0,type:'Attack',rarity:'Common',icon:'rope',hue:16,
+  text:'Deal <b>4</b> damage. Draw <b>1</b> card.',up:'Deal <b>6</b> damage. Draw <b>1</b> card.',
+  fx:{dmg:4,draw:1},upfx:{dmg:6,draw:1}},
+ {id:'peal',name:'Double Peal',cost:1,type:'Attack',rarity:'Common',icon:'bells',hue:44,
+  text:'Deal <b>4</b> damage twice.',up:'Deal <b>6</b> damage twice.',fx:{dmg:4,hits:2},upfx:{dmg:6,hits:2}},
+ {id:'undertow',name:'Undertow',cost:1,type:'Attack',rarity:'Common',icon:'wave',hue:200,
+  text:'Deal <b>5</b> damage. Apply <b>1</b> <span class="kw">Weak</span>.',up:'Deal <b>7</b> damage. Apply <b>2</b> <span class="kw">Weak</span>.',
+  fx:{dmg:5,weak:1},upfx:{dmg:7,weak:2}},
+ {id:'cracknote',name:'Cracked Note',cost:1,type:'Attack',rarity:'Common',icon:'crack',hue:280,
+  text:'Deal <b>5</b> damage. Apply <b>2</b> <span class="kw">Vulnerable</span>.',up:'Deal <b>8</b> damage. Apply <b>2</b> <span class="kw">Vulnerable</span>.',
+  fx:{dmg:5,vuln:2},upfx:{dmg:8,vuln:2}},
+ {id:'gulldive',name:'Gull Dive',cost:1,type:'Attack',rarity:'Common',icon:'gull',hue:210,
+  text:'Deal <b>8</b> damage. If the Tide is 5+, deal <b>4</b> more.',up:'Deal <b>11</b> damage. If the Tide is 5+, deal <b>5</b> more.',
+  fx:{dmg:8,tideBonus:4},upfx:{dmg:11,tideBonus:5}},
+ {id:'anchorfall',name:'Anchorfall',cost:2,type:'Attack',rarity:'Common',icon:'anchor',hue:222,
+  text:'Deal <b>16</b> damage.',up:'Deal <b>21</b> damage.',fx:{dmg:16},upfx:{dmg:21}},
+ // ---- common skills ----
+ {id:'deepbreath',name:'Deep Breath',cost:1,type:'Skill',rarity:'Common',icon:'lungs',hue:150,
+  text:'Gain <b>7</b> Block. Draw <b>1</b> card.',up:'Gain <b>10</b> Block. Draw <b>1</b> card.',
+  fx:{block:7,draw:1},upfx:{block:10,draw:1}},
+ {id:'lowtide',name:'Low Tide Prayer',cost:0,type:'Skill',rarity:'Common',icon:'moon',hue:240,
+  text:'Gain <b>4</b> Block.',up:'Gain <b>7</b> Block.',fx:{block:4},upfx:{block:7}},
+ {id:'candleline',name:'Candle Line',cost:1,type:'Skill',rarity:'Common',icon:'candle',hue:32,
+  text:'Gain <b>8</b> Block. Raise the Tide by <b>1</b>.',up:'Gain <b>11</b> Block. Raise the Tide by <b>1</b>.',
+  fx:{block:8,tide:1},upfx:{block:11,tide:1}},
+ {id:'choir',name:'Drowned Choir',cost:1,type:'Skill',rarity:'Common',icon:'choir',hue:262,
+  text:'Apply <b>3</b> <span class="kw">Brine</span> to ALL enemies.',up:'Apply <b>5</b> <span class="kw">Brine</span> to ALL enemies.',
+  fx:{brine:3,aoe:1},upfx:{brine:5,aoe:1}},
+ {id:'shroud',name:'Mist Shroud',cost:1,type:'Skill',rarity:'Common',icon:'mist',hue:190,
+  text:'Apply <b>2</b> <span class="kw">Weak</span> to ALL enemies.',up:'Apply <b>3</b> <span class="kw">Weak</span> to ALL enemies.',
+  fx:{weak:2,aoe:1},upfx:{weak:3,aoe:1}},
+ {id:'offering',name:'Coin Offering',cost:0,type:'Skill',rarity:'Common',icon:'coin',hue:46,
+  text:'Gain <b>12</b> gold. <span class="kw">Exhaust</span>.',up:'Gain <b>20</b> gold. <span class="kw">Exhaust</span>.',
+  fx:{gold:12,exhaust:1},upfx:{gold:20,exhaust:1}},
+ // ---- uncommon ----
+ {id:'harborchain',name:'Harbor Chain',cost:2,type:'Attack',rarity:'Uncommon',icon:'chain',hue:20,
+  text:'Deal <b>11</b> damage. Gain <b>7</b> Block.',up:'Deal <b>15</b> damage. Gain <b>10</b> Block.',
+  fx:{dmg:11,block:7},upfx:{dmg:15,block:10}},
+ {id:'stormpsalm',name:'Storm Psalm',cost:2,type:'Attack',rarity:'Uncommon',icon:'storm',hue:230,
+  text:'Deal <b>9</b> damage to ALL enemies.',up:'Deal <b>13</b> damage to ALL enemies.',
+  fx:{dmg:9,aoe:1},upfx:{dmg:13,aoe:1}},
+ {id:'triplepeal',name:'Triple Peal',cost:2,type:'Attack',rarity:'Uncommon',icon:'bells',hue:48,
+  text:'Deal <b>5</b> damage 3 times.',up:'Deal <b>7</b> damage 3 times.',fx:{dmg:5,hits:3},upfx:{dmg:7,hits:3}},
+ {id:'glassbell',name:'Glass Bell',cost:1,type:'Attack',rarity:'Uncommon',icon:'glass',hue:185,
+  text:'Deal <b>12</b> damage. <span class="kw">Exhaust</span>.',up:'Deal <b>17</b> damage. <span class="kw">Exhaust</span>.',
+  fx:{dmg:12,exhaust:1},upfx:{dmg:17,exhaust:1}},
+ {id:'keelbreaker',name:'Keelbreaker',cost:2,type:'Attack',rarity:'Uncommon',icon:'keel',hue:14,
+  text:'Deal <b>13</b> damage. Apply <b>2</b> <span class="kw">Vulnerable</span>.',up:'Deal <b>17</b> damage. Apply <b>3</b> <span class="kw">Vulnerable</span>.',
+  fx:{dmg:13,vuln:2},upfx:{dmg:17,vuln:3}},
+ {id:'saltlung',name:'Salt Lung',cost:1,type:'Skill',rarity:'Uncommon',icon:'lungs',hue:140,
+  text:'Draw <b>2</b> cards. Raise the Tide by <b>1</b>.',up:'Draw <b>3</b> cards. Raise the Tide by <b>1</b>.',
+  fx:{draw:2,tide:1},upfx:{draw:3,tide:1}},
+ {id:'secondwind',name:'Second Wind',cost:1,type:'Skill',rarity:'Uncommon',icon:'wind',hue:175,
+  text:'Gain <b>1</b> Energy. Draw <b>1</b> card.',up:'Gain <b>1</b> Energy. Draw <b>2</b> cards.',
+  fx:{energy:1,draw:1},upfx:{energy:1,draw:2}},
+ {id:'tidecall',name:'Tidecall',cost:1,type:'Skill',rarity:'Uncommon',icon:'wave',hue:195,
+  text:'Raise the Tide by <b>3</b>. Gain <b>6</b> Block.',up:'Raise the Tide by <b>4</b>. Gain <b>9</b> Block.',
+  fx:{tide:3,block:6},upfx:{tide:4,block:9}},
+ {id:'confession',name:'Confession',cost:1,type:'Skill',rarity:'Uncommon',icon:'scroll',hue:36,
+  text:'Heal <b>6</b> HP. <span class="kw">Exhaust</span>.',up:'Heal <b>10</b> HP. <span class="kw">Exhaust</span>.',
+  fx:{heal:6,exhaust:1},upfx:{heal:10,exhaust:1}},
+ {id:'ironvestment',name:'Iron Vestment',cost:2,type:'Skill',rarity:'Uncommon',icon:'vest',hue:210,
+  text:'Gain <b>16</b> Block.',up:'Gain <b>22</b> Block.',fx:{block:16},upfx:{block:22}},
+ {id:'bellrope',name:'Bell Rope Grip',cost:1,type:'Power',rarity:'Uncommon',icon:'rope',hue:28,
+  text:'Gain <b>1</b> <span class="kw">Strength</span>.',up:'Gain <b>2</b> <span class="kw">Strength</span>.',
+  fx:{str:1},upfx:{str:2}},
+ {id:'barnacle',name:'Barnacle Skin',cost:1,type:'Power',rarity:'Uncommon',icon:'shell',hue:160,
+  text:'At the start of your turn, gain <b>3</b> Block.',up:'At the start of your turn, gain <b>5</b> Block.',
+  fx:{powerBlock:3},upfx:{powerBlock:5}},
+ {id:'echochamber',name:'Echo Chamber',cost:2,type:'Power',rarity:'Uncommon',icon:'echo',hue:255,
+  text:'Every card you play raises the Tide by <b>1</b> extra.',up:'Every card raises the Tide by <b>1</b> extra. Draw <b>1</b> card.',
+  fx:{powerTide:1},upfx:{powerTide:1,draw:1}},
+ // ---- rare ----
+ {id:'greatbell',name:'Voice of the Great Bell',cost:3,type:'Attack',rarity:'Rare',icon:'bell',hue:42,
+  text:'Deal <b>26</b> damage to ALL enemies. Raise the Tide by <b>2</b>.',up:'Deal <b>34</b> damage to ALL enemies. Raise the Tide by <b>2</b>.',
+  fx:{dmg:26,aoe:1,tide:2},upfx:{dmg:34,aoe:1,tide:2}},
+ {id:'leviathan',name:'Leviathan Verse',cost:3,type:'Attack',rarity:'Rare',icon:'whale',hue:205,
+  text:'Deal <b>20</b> damage, plus <b>6</b> per Tide Surge this combat.',up:'Deal <b>26</b> damage, plus <b>8</b> per Surge.',
+  fx:{dmg:20,surgeDmg:6},upfx:{dmg:26,surgeDmg:8}},
+ {id:'floodgate',name:'Open the Floodgate',cost:2,type:'Skill',rarity:'Rare',icon:'gate',hue:188,
+  text:'Raise the Tide by <b>6</b>. Draw <b>2</b> cards.',up:'Raise the Tide by <b>8</b>. Draw <b>2</b> cards.',
+  fx:{tide:6,draw:2},upfx:{tide:8,draw:2}},
+ {id:'stillwater',name:'Stillwater Heart',cost:2,type:'Power',rarity:'Rare',icon:'heart',hue:172,
+  text:'Your Block is no longer removed at the start of your turn.',up:'Block is retained. Gain <b>8</b> Block now.',
+  fx:{retainBlock:1},upfx:{retainBlock:1,block:8}},
+ {id:'abbotshymn',name:"Abbot's Lost Hymn",cost:2,type:'Power',rarity:'Rare',icon:'scroll',hue:275,
+  text:'At the start of your turn, draw <b>1</b> extra card and gain <b>1</b> <span class="kw">Strength</span>.',
+  up:'Draw <b>1</b> extra and gain <b>1</b> <span class="kw">Strength</span> each turn. Costs 1 less next combat.',
+  fx:{powerDraw:1,powerStr:1},upfx:{powerDraw:1,powerStr:1}},
+ {id:'requiem',name:'Requiem in Bronze',cost:2,type:'Attack',rarity:'Rare',icon:'bell',hue:30,
+  text:'Deal <b>8</b> damage to ALL. Apply <b>2</b> <span class="kw">Vulnerable</span> and <b>2</b> <span class="kw">Weak</span> to ALL.',
+  up:'Deal <b>11</b> damage to ALL. Apply <b>3</b> <span class="kw">Vulnerable</span> and <b>3</b> <span class="kw">Weak</span> to ALL.',
+  fx:{dmg:8,aoe:1,vuln:2,weak:2},upfx:{dmg:11,aoe:1,vuln:3,weak:3}},
+ {id:'dawnchorus',name:'Dawn Chorus',cost:1,type:'Skill',rarity:'Rare',icon:'sun',hue:50,
+  text:'Gain <b>2</b> Energy. Draw <b>2</b> cards. <span class="kw">Exhaust</span>.',up:'Gain <b>2</b> Energy. Draw <b>3</b> cards. <span class="kw">Exhaust</span>.',
+  fx:{energy:2,draw:2,exhaust:1},upfx:{energy:2,draw:3,exhaust:1}},
+ {id:'seawall',name:'Seawall of Names',cost:2,type:'Skill',rarity:'Rare',icon:'wall',hue:198,
+  text:'Gain <b>14</b> Block. Heal <b>4</b> HP.',up:'Gain <b>19</b> Block. Heal <b>6</b> HP.',
+  fx:{block:14,heal:4},upfx:{block:19,heal:6}},
+ {id:'lasttoll',name:'The Last Toll',cost:3,type:'Attack',rarity:'Rare',icon:'bell',hue:8,
+  text:'Deal <b>40</b> damage. <span class="kw">Exhaust</span>.',up:'Deal <b>54</b> damage. <span class="kw">Exhaust</span>.',
+  fx:{dmg:40,exhaust:1},upfx:{dmg:54,exhaust:1}},
+ {id:'moonlit',name:'Moonlit Nave',cost:1,type:'Power',rarity:'Rare',icon:'moon',hue:248,
+  text:'Tide Surges deal <b>6</b> extra damage and grant <b>4</b> extra Block.',
+  up:'Tide Surges deal <b>9</b> extra damage and grant <b>6</b> extra Block.',
+  fx:{powerSurge:6},upfx:{powerSurge:9}},
+];
+export const CARD = Object.fromEntries(CARDS.map(c=>[c.id,c]));
+export const STARTER = ['toll','toll','toll','toll','ward','ward','ward','ward','hymn','hymn'];
+
+// moves: {k:'atk'|'def'|'buff'|'debuff'|'atkdebuff', v, hits?, name, w}
+export const ENEMIES = [
+ {id:'acolyte',name:'Salt Acolyte',kind:'acolyte',hp:[30,38],tier:1,moves:[
+   {k:'atk',v:7,name:'Censer Swing',w:3},{k:'def',v:8,name:'Chant of Salt',w:2},{k:'buff',v:1,name:'Blessing',w:1}]},
+ {id:'crab',name:'Chapel Crab',kind:'crab',hp:[34,44],tier:1,moves:[
+   {k:'atk',v:8,name:'Claw Snap',w:3},{k:'def',v:10,name:'Shell Up',w:2}]},
+ {id:'gull',name:'Grave Gull',kind:'gull',hp:[24,30],tier:1,moves:[
+   {k:'atk',v:5,hits:2,name:'Peck Peck',w:3},{k:'debuff',v:1,name:'Shriek',w:2}]},
+ {id:'jelly',name:'Lantern Jelly',kind:'jelly',hp:[26,34],tier:1,moves:[
+   {k:'atkdebuff',v:6,name:'Sting',w:3},{k:'buff',v:1,name:'Glow Brighter',w:2}]},
+ {id:'deacon',name:'Brine Deacon',kind:'deacon',hp:[44,54],tier:2,moves:[
+   {k:'atk',v:11,name:'Mace of Kelp',w:3},{k:'debuff',v:2,name:'Sermon of Rust',w:2},{k:'def',v:12,name:'Vestment',w:2}]},
+ {id:'eel',name:'Organ-Pipe Eel',kind:'eel',hp:[38,48],tier:2,moves:[
+   {k:'atk',v:6,hits:2,name:'Twin Notes',w:3},{k:'atk',v:14,name:'Deep Note',w:2}]},
+ {id:'gargoyle',name:'Weeping Gargoyle',kind:'gargoyle',hp:[52,64],tier:2,moves:[
+   {k:'atk',v:13,name:'Stone Tears',w:3},{k:'def',v:16,name:'Petrify',w:2},{k:'buff',v:2,name:'Grief Hardens',w:1}]},
+ {id:'widow',name:'Widow of the Ninth Pew',kind:'widow',hp:[46,56],tier:2,moves:[
+   {k:'atkdebuff',v:9,name:'Veil Lash',w:3},{k:'debuff',v:2,name:'Mourning',w:2},{k:'atk',v:15,name:'Final Amen',w:2}]},
+ {id:'knight',name:'Rust Knight',kind:'knight',hp:[58,70],tier:3,moves:[
+   {k:'atk',v:15,name:'Corroded Blade',w:3},{k:'def',v:18,name:'Shield of Wrecks',w:2},{k:'buff',v:2,name:'Oath Renewed',w:1}]},
+ {id:'siren',name:'Choir Siren',kind:'siren',hp:[50,60],tier:3,moves:[
+   {k:'atk',v:8,hits:2,name:'Harmony of Teeth',w:3},{k:'debuff',v:2,name:'Lullaby',w:2},{k:'buff',v:2,name:'Crescendo',w:2}]},
+ {id:'leviathan',name:'Bellback Leviathan',kind:'leviathan',hp:[78,92],tier:3,moves:[
+   {k:'atk',v:18,name:'Hull Breach',w:3},{k:'atk',v:9,hits:2,name:'Fluke Sweep',w:2},{k:'def',v:14,name:'Submerge',w:2}]},
+ {id:'twin',name:'Twin Bellwethers',kind:'twin',hp:[42,50],tier:3,moves:[
+   {k:'atk',v:7,hits:2,name:'Call and Answer',w:3},{k:'buff',v:1,name:'Tune Together',w:2}]},
+ // elites
+ {id:'cantor',name:'The Drowned Cantor',kind:'cantor',hp:[110,125],tier:9,elite:1,moves:[
+   {k:'atk',v:14,name:'Shattering Aria',w:3},{k:'buff',v:2,name:'Fortissimo',w:2},{k:'atk',v:8,hits:2,name:'Echoing Refrain',w:2}]},
+ {id:'warden',name:'Warden of the Floodgate',kind:'warden',hp:[130,145],tier:9,elite:1,moves:[
+   {k:'atk',v:17,name:'Gate Slam',w:3},{k:'def',v:24,name:'Iron Sluice',w:2},{k:'debuff',v:2,name:'Cold Current',w:2}]},
+ {id:'mother',name:'Mother of Eels',kind:'mother',hp:[105,120],tier:9,elite:1,moves:[
+   {k:'atk',v:9,hits:3,name:'Brood of Notes',w:3},{k:'atkdebuff',v:12,name:'Venom Psalm',w:2},{k:'buff',v:2,name:'Spawn',w:1}]},
+ // boss
+ {id:'abbot',name:'The Drowned Abbot',kind:'abbot',hp:[240,240],tier:10,boss:1,moves:[
+   {k:'atk',v:16,name:'Staff of the Deep',w:3},{k:'atk',v:9,hits:2,name:'Two Bells Answer',w:2},
+   {k:'buff',v:2,name:'The Water Remembers',w:2},{k:'debuff',v:2,name:'Excommunication',w:2},{k:'def',v:22,name:'Cloister of Stone',w:1}]},
+];
+export const ENEMY = Object.fromEntries(ENEMIES.map(e=>[e.id,e]));
+
+export const RELICS = [
+ {id:'clapper',icon:'🔔',name:'Bronze Clapper',text:'Start each combat with the Tide at 3.'},
+ {id:'saltcandle',icon:'🕯️',name:'Salt Candle',text:'Heal 2 HP after every combat.'},
+ {id:'tidechart',icon:'🗺️',name:'Tide Chart',text:'Tide Surges grant 4 extra Block.'},
+ {id:'gullfeather',icon:'🪶',name:'Gull Feather',text:'Draw 1 extra card on the first turn of combat.'},
+ {id:'ironrosary',icon:'📿',name:'Iron Rosary',text:'Start each combat with 6 Block.'},
+ {id:'pearl',icon:'🦪',name:'Abbot’s Pearl',text:'Gain 25% more gold from combat.'},
+ {id:'brinevial',icon:'🧪',name:'Brine Vial',text:'Enemies start combat with 2 Brine.'},
+ {id:'stormglass',icon:'🔮',name:'Storm Glass',text:'Your first card each combat costs 0.'},
+ {id:'keelwood',icon:'🪵',name:'Keelwood Charm',text:'+8 Max HP. Heal 8.'},
+ {id:'echohorn',icon:'📯',name:'Echo Horn',text:'Every 3rd card you play each turn draws 1 card.'},
+ {id:'mooncoin',icon:'🌙',name:'Moon Coin',text:'Shop prices are 20% lower.'},
+ {id:'anchorheart',icon:'⚓',name:'Anchor Heart',text:'Tide Surges deal 5 extra damage.'},
+ {id:'choirbook',icon:'📖',name:'Waterlogged Choirbook',text:'Card rewards offer 4 choices instead of 3.'},
+ {id:'lantern',icon:'🏮',name:'Diver’s Lantern',text:'Rest sites heal 50% more.'},
+];
+export const RELIC = Object.fromEntries(RELICS.map(r=>[r.id,r]));
+
+export const POTIONS = [
+ {id:'heal',icon:'❤️',name:'Warm Broth',text:'Heal 12 HP.',price:45},
+ {id:'energy',icon:'⚡',name:'Lightning in a Jar',text:'Gain 2 Energy.',price:50},
+ {id:'block',icon:'🛡️',name:'Liquid Stone',text:'Gain 14 Block.',price:45},
+ {id:'strength',icon:'💪',name:'Sailor’s Rum',text:'Gain 2 Strength.',price:55},
+ {id:'tide',icon:'🌊',name:'Bottled Surge',text:'Raise the Tide by 5.',price:50},
+ {id:'fire',icon:'🔥',name:'Greek Fire',text:'Deal 18 damage to a random enemy.',price:55},
+];
+export const POTION = Object.fromEntries(POTIONS.map(p=>[p.id,p]));
+
+export const EVENTS = [
+ {id:'organ',icon:'🎹',title:'The Sunken Organ',body:'A pipe organ breathes beneath the floodwater, playing a hymn with no hands. Its keys are warm as skin.',
+  choices:[{t:'Play the final verse',s:'Lose 8 HP. Gain a random Rare card.',fx:{hp:-8,rare:1}},
+           {t:'Listen, and learn',s:'Upgrade a random card.',fx:{upgrade:1}},
+           {t:'Swim away',s:'Nothing happens.',fx:{}}]},
+ {id:'confessional',icon:'🕯️',title:'The Confessional',body:'Something whispers your name from behind the grille, in your own voice, slightly ahead of you.',
+  choices:[{t:'Confess everything',s:'Remove a card from your deck. Heal 6.',fx:{remove:1,hp:6}},
+           {t:'Ask who is there',s:'Gain a random Relic. Lose 6 HP.',fx:{relic:1,hp:-6}},
+           {t:'Leave',s:'Nothing happens.',fx:{}}]},
+ {id:'wreck',icon:'⛵',title:'Wreck of the Mercy',body:'A fishing boat hangs in the rafters, nets full of silver fish that have not yet noticed they are dead.',
+  choices:[{t:'Haul the nets',s:'Gain 70 gold.',fx:{gold:70}},
+           {t:'Eat with the crew’s ghosts',s:'Heal 14 HP.',fx:{hp:14}},
+           {t:'Take the captain’s flask',s:'Gain a random Potion.',fx:{potion:1}}]},
+ {id:'bellrope',icon:'🪢',title:'The Second Rope',body:'Beside the great bell’s rope hangs another, newer one. It rises through the ceiling into somewhere that is not the tower.',
+  choices:[{t:'Pull it',s:'Gain 2 Strength permanently this run? No — gain a random Rare card and lose 10 HP.',fx:{rare:1,hp:-10}},
+           {t:'Cut it down',s:'Gain 45 gold worth of good rope.',fx:{gold:45}},
+           {t:'Tie it to the first rope',s:'Upgrade 2 random cards.',fx:{upgrade:2}}]},
+ {id:'choir',icon:'🎶',title:'The Choir Rehearses',body:'Forty drowned singers turn their pages in unison. The conductor raises a barnacled baton and looks at you, expectant.',
+  choices:[{t:'Sing the solo',s:'Lose 6 HP. Gain a random Relic.',fx:{hp:-6,relic:1}},
+           {t:'Join the back row',s:'Heal 10 HP. Gain a card reward.',fx:{hp:10,card:1}},
+           {t:'Applaud politely',s:'Gain 30 gold in thrown coins.',fx:{gold:30}}]},
+ {id:'font',icon:'💧',title:'The Baptismal Font',body:'The water in the font is perfectly still and perfectly clear, though the flood around it churns black.',
+  choices:[{t:'Drink',s:'Heal to full. Gain a curse of the deep: lose 5 Max HP.',fx:{fullheal:1,maxhp:-5}},
+           {t:'Fill your flask',s:'Gain 2 random Potions.',fx:{potion:2}},
+           {t:'Wash your hands',s:'Remove a card from your deck.',fx:{remove:1}}]},
+ {id:'statue',icon:'🗿',title:'Statue of the First Keeper',body:'Her bronze hands are cupped. Generations of keepers left offerings; the tide left the rest.',
+  choices:[{t:'Offer 50 gold',s:'Gain a random Relic.',fx:{gold:-50,relic:1},needGold:50},
+           {t:'Take the offerings',s:'Gain 90 gold. Lose 8 HP to the statue’s glare.',fx:{gold:90,hp:-8}},
+           {t:'Pray',s:'Heal 8 HP.',fx:{hp:8}}]},
+ {id:'library',icon:'📚',title:'The Flooded Library',body:'Books swim in slow schools between the shelves. One with a bronze cover circles you, curious.',
+  choices:[{t:'Read the bronze book',s:'Gain a random Rare card. Lose 5 HP.',fx:{rare:1,hp:-5}},
+           {t:'Study the tide tables',s:'Upgrade a random card.',fx:{upgrade:1}},
+           {t:'Sell the dry pages',s:'Gain 55 gold.',fx:{gold:55}}]},
+];
